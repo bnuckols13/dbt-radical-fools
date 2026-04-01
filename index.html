@@ -266,26 +266,123 @@
             font-style: italic; padding-left: 1rem; border-left: 2px solid var(--border);
         }
 
-        /* ---- Practice exercise ---- */
-        .practice-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        /* ---- Spot the Fool game ---- */
+        .game-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0 0.75rem;
+        }
+        .game-counter {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-3);
+            white-space: nowrap;
+        }
+        .game-bar-wrap {
+            flex: 1;
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .game-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+        .game-score-display {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .scenario-card {
             border: 1px solid var(--border);
             border-radius: 8px;
             overflow: hidden;
+            margin: 0.5rem 0 0.75rem;
+        }
+        .scenario-body {
+            padding: 1.5rem 1.5rem 1.25rem;
+            background: var(--surface);
+        }
+        .scenario-tricky {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cool);
+            background: var(--cool-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
             margin-bottom: 0.75rem;
         }
-        .practice-col { padding: 1.25rem; }
-        .practice-col + .practice-col { border-left: 1px solid var(--border); }
-        .practice-col.left { background: var(--cool-bg); }
-        .practice-col.right { background: var(--accent-bg); }
-        .practice-col-label {
-            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
-            text-transform: uppercase; margin-bottom: 0.5rem;
+        .scenario-text {
+            font-size: 0.97rem;
+            color: var(--text);
+            line-height: 1.8;
         }
-        .practice-col.left .practice-col-label { color: var(--cool); }
-        .practice-col.right .practice-col-label { color: var(--accent); }
-        .practice-col p { font-size: 0.88rem; color: var(--text-2); line-height: 1.65; }
+        .vote-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid var(--border);
+        }
+        .vote-btn {
+            padding: 1.1rem 1rem;
+            border: none;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, opacity 0.15s;
+            background: var(--surface);
+            color: var(--text-2);
+        }
+        .vote-btn:first-child { border-right: 1px solid var(--border); }
+        .vote-btn.fool-btn:not(:disabled):hover { background: var(--cool-bg); color: var(--cool); }
+        .vote-btn.unprank-btn:not(:disabled):hover { background: var(--accent-bg); color: var(--accent); }
+        .vote-btn.correct.fool-btn { background: var(--cool-bg); color: var(--cool); }
+        .vote-btn.correct.unprank-btn { background: var(--accent-bg); color: var(--accent); }
+        .vote-btn.wrong { opacity: 0.3; }
+        .vote-btn:disabled { cursor: default; }
+        .reveal-panel {
+            display: none;
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+        .reveal-panel.show { display: block; }
+        .reveal-verdict {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+        .reveal-verdict.is-fool { color: var(--cool); }
+        .reveal-verdict.is-unprank { color: var(--accent); }
+        .reveal-why {
+            font-size: 0.88rem;
+            color: var(--text-2);
+            line-height: 1.75;
+        }
+        .game-controls { text-align: right; margin: 0 0 1rem; }
+        .game-next-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent);
+            cursor: pointer;
+            padding: 0.5rem 0;
+            transition: opacity 0.15s;
+        }
+        .game-next-btn:hover { opacity: 0.7; }
 
         /* ---- Discussion ---- */
         .questions { margin: 1.5rem 0; }
@@ -537,94 +634,44 @@
     <div class="page">
 
         <div class="section-label warm">Practice</div>
-        <h2><span class="timing">15 to 20 min</span>Turning the mind</h2>
+        <h2><span class="timing">15 to 20 min</span>Spot the Fool</h2>
         <p class="body-text">
-            Radical acceptance isn't a one-time thing. It's a practice you do over and over,
-            especially for anything big or painful. DBT calls the repeated choosing "turning the mind."
+            Read each scenario out loud. As a group, decide: is this person stuck in the trap, or through it?
+            Vote, then click to reveal.
         </p>
 
-        <div class="steps" style="margin-top: 1.5rem;">
-            <div class="step">
-                <div class="step-num">1</div>
-                <div class="step-content">
-                    <div class="step-q">Name what you're not accepting.</div>
-                    <div class="step-hint">Say it out loud or in your head: "I am refusing to accept that ___." Being honest about the resistance is the first step past it.</div>
-                </div>
+        <div class="game-meta">
+            <div class="game-counter"><span id="game-n">1</span> of 8</div>
+            <div class="game-bar-wrap"><div class="game-bar-fill" id="game-bar"></div></div>
+            <div class="game-score-display"><span id="game-right">0</span> right</div>
+        </div>
+
+        <div class="scenario-card">
+            <div class="scenario-body">
+                <div class="scenario-tricky" id="scenario-tricky" style="display:none">Tricky</div>
+                <div class="scenario-text" id="scenario-text"></div>
             </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <div class="step-content">
-                    <div class="step-q">Remind yourself: this is real.</div>
-                    <div class="step-hint">Not "it's okay." Not "I'm fine." Just: "This is what's true right now." Say it in a way that actually lands, not just a sentence you recite.</div>
-                </div>
+            <div class="vote-row">
+                <button class="vote-btn fool-btn" id="btn-fool" onclick="vote('fool')">🃏 Fool</button>
+                <button class="vote-btn unprank-btn" id="btn-unprank" onclick="vote('unprankable')">Unprankable</button>
             </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <div class="step-content">
-                    <div class="step-q">Notice what it costs you to keep rejecting it.</div>
-                    <div class="step-hint">How much energy, time, and emotion is going into the resistance? Not to guilt yourself — just to see clearly what non-acceptance is actually costing.</div>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">4</div>
-                <div class="step-content">
-                    <div class="step-q">Half-smile and willing hands.</div>
-                    <div class="step-hint">Your body and mind are connected. Slightly relax your face into a gentle half-smile. Open your hands instead of clenching them. This signals your nervous system that you're not in a threat response anymore.</div>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">5</div>
-                <div class="step-content">
-                    <div class="step-q">Turn the mind. Again if needed.</div>
-                    <div class="step-hint">If the resistance comes back — and it will — just notice it and choose acceptance again. No score-keeping. No shame. You can turn the mind a hundred times. That's not failure, that's practice.</div>
-                </div>
+            <div class="reveal-panel" id="reveal-panel">
+                <div class="reveal-verdict" id="reveal-verdict"></div>
+                <div class="reveal-why" id="reveal-why"></div>
             </div>
         </div>
 
-        <hr class="divider">
+        <div class="game-controls">
+            <button class="game-next-btn" id="game-next" onclick="nextScenario()" style="display:none">Next →</button>
+            <button class="game-next-btn" id="game-reset" onclick="resetGame()" style="display:none">Play again</button>
+        </div>
 
-        <div class="section-label">Radical acceptance vs. non-acceptance</div>
-        <h2>What it looks like in real life</h2>
-
-        <div class="practice-row">
-            <div class="practice-col left">
-                <div class="practice-col-label">Non-acceptance</div>
-                <p>"I can't believe they did that to me."</p>
+        <div id="game-end" style="display:none">
+            <div class="callout warm">
+                <div class="callout-label">Final score</div>
+                <p><strong id="final-score"></strong></p>
             </div>
-            <div class="practice-col right">
-                <div class="practice-col-label">Radical acceptance</div>
-                <p>"That happened. I don't like it. What now?"</p>
-            </div>
-        </div>
-        <div class="practice-row">
-            <div class="practice-col left">
-                <div class="practice-col-label">Non-acceptance</div>
-                <p>"This isn't fair, it shouldn't be like this."</p>
-            </div>
-            <div class="practice-col right">
-                <div class="practice-col-label">Radical acceptance</div>
-                <p>"It's not fair, and it's still what's true right now."</p>
-            </div>
-        </div>
-        <div class="practice-row">
-            <div class="practice-col left">
-                <div class="practice-col-label">Non-acceptance</div>
-                <p>"Why does this always happen to me?"</p>
-            </div>
-            <div class="practice-col right">
-                <div class="practice-col-label">Radical acceptance</div>
-                <p>"This is happening. I can feel that without fighting it."</p>
-            </div>
-        </div>
-        <div class="practice-row">
-            <div class="practice-col left">
-                <div class="practice-col-label">Non-acceptance</div>
-                <p>"I can't deal with this."</p>
-            </div>
-            <div class="practice-col right">
-                <div class="practice-col-label">Radical acceptance</div>
-                <p>"This is really hard. I'm dealing with it right now."</p>
-            </div>
+            <p class="body-text" style="margin-top: 1rem;">The tricky ones are tricky for a reason — acceptance can look like avoidance, and avoidance can look like moving on. That's exactly why it's worth practicing.</p>
         </div>
 
         <div class="page-nav">
@@ -734,6 +781,130 @@
 </div>
 
 <script>
+    const scenarios = [
+        {
+            text: "You got a bad grade on an essay you worked really hard on. For the next three days, every time you think about it, you go back over all the reasons the grade was wrong.",
+            answer: "fool",
+            why: "Relitigating why the grade was unfair doesn't change the grade. The energy goes into reviewing the injustice, not dealing with what comes next. The trap here is that it feels productive.",
+            tricky: false
+        },
+        {
+            text: "Your plans fell through last minute. You're annoyed, tell your friend it sucks, then figure out something else to do.",
+            answer: "unprankable",
+            why: "Feeling disappointed is part of it — that's not non-acceptance. Moving forward from it anyway is acceptance in action. Not pretending it didn't happen, just not fighting what's already true.",
+            tricky: false
+        },
+        {
+            text: "Someone you trusted told other people something private about you. You're hurt. You tell them directly that it wasn't okay.",
+            answer: "unprankable",
+            why: "Accepting something doesn't mean going silent about it. The thing happened — acknowledging it and responding isn't the same as fighting the past. You can't un-betray someone, but you can address it in the present.",
+            tricky: false
+        },
+        {
+            text: "Your parents announced they're separating. You spend weeks looking up ways to fix their marriage and making plans to get them back together.",
+            answer: "fool",
+            why: "Trying to reverse a decision that's already been made is non-acceptance in action. You can be devastated by it and accept that it's real at the same time — those are two different things.",
+            tricky: false
+        },
+        {
+            text: "You got cut from the team. You say \"whatever, it's fine\" and never bring it up again.",
+            answer: "fool",
+            why: "Suppression isn't acceptance. Burying it or performing \"fine\" isn't the same as acknowledging reality. Radical acceptance includes accepting that you're hurt — not covering it up.",
+            tricky: true
+        },
+        {
+            text: "You bombed a presentation. You're embarrassed. You tell yourself: \"That was rough. I froze up. I want to work on that.\" Then you move on.",
+            answer: "unprankable",
+            why: "Clear-eyed about what happened — including how it felt — without spinning into shame or denial. Naming it fully is what makes moving forward possible.",
+            tricky: false
+        },
+        {
+            text: "Something unfair happened and you're genuinely furious. You say: \"I'm angry about this — it shouldn't have happened. And I'm not letting it take over my whole day.\"",
+            answer: "unprankable",
+            why: "Being angry doesn't mean you're not accepting. Having an opinion that something was wrong is different from trying to make the past un-happen. Both things can be true at once.",
+            tricky: true
+        },
+        {
+            text: "Your friend group started leaving you out. You don't know why. You replay the last few months obsessively, trying to figure out what you did wrong — even after asking them and getting no real answer.",
+            answer: "fool",
+            why: "When there's no answer to find, the search becomes a way of not accepting that you just don't know. The uncertainty is the thing to accept — not a problem to solve.",
+            tricky: false
+        }
+    ];
+
+    let gameIndex = 0;
+    let gameScore = 0;
+    let gameAnswered = false;
+
+    function loadScenario(i) {
+        const s = scenarios[i];
+        gameAnswered = false;
+        document.getElementById('scenario-text').textContent = s.text;
+        document.getElementById('scenario-tricky').style.display = s.tricky ? 'inline-block' : 'none';
+        document.getElementById('reveal-panel').classList.remove('show');
+        document.getElementById('reveal-verdict').textContent = '';
+        document.getElementById('reveal-why').textContent = '';
+        const foolBtn = document.getElementById('btn-fool');
+        const unpBtn = document.getElementById('btn-unprank');
+        foolBtn.disabled = false;
+        unpBtn.disabled = false;
+        foolBtn.className = 'vote-btn fool-btn';
+        unpBtn.className = 'vote-btn unprank-btn';
+        document.getElementById('game-next').style.display = 'none';
+        document.getElementById('game-reset').style.display = 'none';
+        document.getElementById('game-end').style.display = 'none';
+        document.getElementById('game-n').textContent = i + 1;
+        document.getElementById('game-bar').style.width = (i / scenarios.length * 100) + '%';
+    }
+
+    function vote(choice) {
+        if (gameAnswered) return;
+        gameAnswered = true;
+        const s = scenarios[gameIndex];
+        const isCorrect = choice === s.answer;
+        if (isCorrect) gameScore++;
+
+        const foolBtn = document.getElementById('btn-fool');
+        const unpBtn = document.getElementById('btn-unprank');
+        foolBtn.disabled = true;
+        unpBtn.disabled = true;
+
+        const correctBtn = s.answer === 'fool' ? foolBtn : unpBtn;
+        const wrongBtn = s.answer === 'fool' ? unpBtn : foolBtn;
+        correctBtn.classList.add('correct');
+        if (!isCorrect) {
+            (choice === 'fool' ? foolBtn : unpBtn).classList.add('wrong');
+        }
+
+        const verdictEl = document.getElementById('reveal-verdict');
+        verdictEl.textContent = s.answer === 'fool' ? '🃏 Fool' : 'Unprankable';
+        verdictEl.className = 'reveal-verdict ' + (s.answer === 'fool' ? 'is-fool' : 'is-unprank');
+        document.getElementById('reveal-why').textContent = s.why;
+        document.getElementById('reveal-panel').classList.add('show');
+        document.getElementById('game-right').textContent = gameScore;
+
+        if (gameIndex < scenarios.length - 1) {
+            document.getElementById('game-next').style.display = 'inline-block';
+        } else {
+            document.getElementById('game-bar').style.width = '100%';
+            document.getElementById('final-score').textContent = gameScore + ' out of 8';
+            document.getElementById('game-end').style.display = 'block';
+            document.getElementById('game-reset').style.display = 'inline-block';
+        }
+    }
+
+    function nextScenario() {
+        gameIndex++;
+        loadScenario(gameIndex);
+    }
+
+    function resetGame() {
+        gameIndex = 0;
+        gameScore = 0;
+        document.getElementById('game-right').textContent = 0;
+        loadScenario(0);
+    }
+
     function showPage(i, btn) {
         document.querySelectorAll('.page').forEach((p, j) => p.classList.toggle('active', j === i));
         document.querySelectorAll('.nav button').forEach((b, j) => b.classList.toggle('active', j === i));
@@ -749,6 +920,8 @@
     function toggleAcc(header) {
         header.closest('.acc-item').classList.toggle('open');
     }
+
+    loadScenario(0);
 </script>
 </body>
 </html>
