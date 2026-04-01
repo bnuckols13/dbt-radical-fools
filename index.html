@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radical Acceptance — DBT Adolescent Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --text:       #1C1917;
+            --text-2:     #57534E;
+            --text-3:     #A8A29E;
+            --accent:     #7C3AED;
+            --accent-bg:  #F3EFFE;
+            --cool:       #B45309;
+            --cool-bg:    #FEF3C7;
+            --border:     #E7E5E4;
+            --bg:         #FAFAF7;
+            --surface:    #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--cool) 100%);
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 4rem;
+        }
+
+        /* ---- Header ---- */
+        .header { margin-bottom: 2.5rem; }
+        .header-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-2);
+        }
+
+        /* ---- Nav ---- */
+        .nav {
+            display: flex;
+            gap: 0.25rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav button {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.75rem 1rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-3);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s, border-color 0.15s;
+        }
+        .nav button:hover { color: var(--text-2); }
+        .nav button.active {
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom-color: var(--accent);
+        }
+
+        /* ---- Pages ---- */
+        .page { display: none; }
+        .page.active { display: block; animation: appear 0.25s ease; }
+        @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ---- Typography ---- */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.5rem;
+        }
+        .section-label.warm { color: var(--accent); }
+        .section-label.cool { color: var(--cool); }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+        }
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+        .body-text {
+            font-size: 0.95rem;
+            color: var(--text-2);
+            line-height: 1.8;
+        }
+        .body-text + .body-text { margin-top: 0.75rem; }
+        .body-text strong { color: var(--text); font-weight: 600; }
+
+        .timing {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-3);
+            float: right;
+            margin-top: 0.2rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 2.5rem 0;
+        }
+
+        /* ---- Callout ---- */
+        .callout {
+            border-left: 3px solid var(--border);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .callout.warm { border-left-color: var(--accent); background: var(--accent-bg); }
+        .callout.cool { border-left-color: var(--cool); background: var(--cool-bg); }
+        .callout .callout-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 0.4rem;
+        }
+        .callout.warm .callout-label { color: var(--accent); }
+        .callout.cool .callout-label { color: var(--cool); }
+        .callout p { font-size: 0.9rem; color: var(--text-2); line-height: 1.7; }
+        .callout p strong { color: var(--text); }
+
+        /* ---- Steps ---- */
+        .steps { margin: 1.5rem 0; }
+        .step {
+            display: flex;
+            gap: 1rem;
+            align-items: baseline;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-3);
+            flex-shrink: 0;
+            width: 1.5rem;
+            text-align: right;
+        }
+        .step-content { flex: 1; }
+        .step-q { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .step-hint { font-size: 0.82rem; color: var(--text-3); margin-top: 0.15rem; line-height: 1.6; }
+
+        /* ---- Accordion ---- */
+        .accordion { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .acc-item { border-bottom: 1px solid var(--border); }
+        .acc-item:last-child { border-bottom: none; }
+        .acc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            background: var(--surface);
+            transition: background 0.15s;
+            user-select: none;
+        }
+        .acc-header:hover { background: var(--bg); }
+        .acc-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+        .acc-icon { font-size: 1.1rem; color: var(--text-3); transition: transform 0.2s; font-weight: 300; line-height: 1; }
+        .acc-item.open .acc-icon { transform: rotate(45deg); }
+        .acc-body { display: none; padding: 0 1.25rem 1.25rem; background: var(--surface); }
+        .acc-item.open .acc-body { display: block; }
+        .acc-body p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .acc-body p + p { margin-top: 0.75rem; }
+        .acc-body ul { list-style: none; margin-top: 0.5rem; }
+        .acc-body ul li {
+            font-size: 0.9rem; color: var(--text-2); line-height: 1.75;
+            padding-left: 1rem; position: relative;
+        }
+        .acc-body ul li::before { content: '·'; position: absolute; left: 0; color: var(--text-3); }
+        .acc-body .aside {
+            margin-top: 0.75rem; font-size: 0.85rem; font-style: italic;
+            color: var(--text-3); padding-left: 1rem; border-left: 2px solid var(--border);
+        }
+
+        /* ---- The Fool's Trap chain ---- */
+        .chain {
+            display: flex;
+            gap: 0;
+            margin: 1.5rem 0 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .chain-step {
+            flex: 1;
+            padding: 1rem 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            border-right: 1px solid var(--border);
+            background: var(--surface);
+            transition: background 0.15s;
+        }
+        .chain-step:last-child { border-right: none; }
+        .chain-step:hover { background: var(--bg); }
+        .chain-step.active { background: var(--cool-bg); }
+        .chain-num { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+        .chain-step.active .chain-num { color: var(--cool); }
+        .chain-name { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-top: 0.15rem; }
+        .chain-detail {
+            display: none;
+            padding: 1.25rem;
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            background: var(--surface);
+            margin-top: -1px;
+            margin-bottom: 1.5rem;
+        }
+        .chain-detail.active { display: block; }
+        .chain-detail p { font-size: 0.9rem; color: var(--text-2); line-height: 1.75; }
+        .chain-detail p + p { margin-top: 0.75rem; }
+        .chain-example {
+            margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-3);
+            font-style: italic; padding-left: 1rem; border-left: 2px solid var(--border);
+        }
+
+        /* ---- Practice exercise ---- */
+        .practice-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+        .practice-col { padding: 1.25rem; }
+        .practice-col + .practice-col { border-left: 1px solid var(--border); }
+        .practice-col.left { background: var(--cool-bg); }
+        .practice-col.right { background: var(--accent-bg); }
+        .practice-col-label {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+            text-transform: uppercase; margin-bottom: 0.5rem;
+        }
+        .practice-col.left .practice-col-label { color: var(--cool); }
+        .practice-col.right .practice-col-label { color: var(--accent); }
+        .practice-col p { font-size: 0.88rem; color: var(--text-2); line-height: 1.65; }
+
+        /* ---- Discussion ---- */
+        .questions { margin: 1.5rem 0; }
+        .question { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .question:last-child { border-bottom: none; }
+        .question-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.3rem; }
+        .question-text { font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.7; }
+        .question-note { font-size: 0.82rem; font-style: italic; color: var(--text-3); margin-top: 0.3rem; }
+
+        /* ---- Page nav ---- */
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        .page-nav button {
+            background: none; border: none; font-family: inherit;
+            font-size: 0.9rem; font-weight: 500; color: var(--accent);
+            cursor: pointer; padding: 0.5rem 0; transition: opacity 0.15s;
+        }
+        .page-nav button:hover { opacity: 0.7; }
+        .page-nav .ghost { visibility: hidden; }
+
+        /* ---- Footer ---- */
+        .footer {
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+            text-align: center; font-size: 0.8rem; color: var(--text-3); line-height: 1.8;
+        }
+        .footer strong { color: var(--text-2); font-weight: 600; }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 600px) {
+            .container { padding: 2rem 1.25rem 3rem; }
+            h1 { font-size: 1.8rem; }
+            .chain { flex-direction: column; }
+            .chain-step { border-right: none; border-bottom: 1px solid var(--border); }
+            .chain-step:last-child { border-bottom: none; }
+            .practice-row { grid-template-columns: 1fr; }
+            .practice-col + .practice-col { border-left: none; border-top: 1px solid var(--border); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="header-label">DBT Skills — Adolescent Group · April 1</div>
+        <h1>Radical Acceptance</h1>
+        <p class="subtitle">The biggest April Fools joke is arguing with reality</p>
+    </header>
+
+    <nav class="nav">
+        <button class="active" onclick="showPage(0, this)">Welcome</button>
+        <button onclick="showPage(1, this)">The Skill</button>
+        <button onclick="showPage(2, this)">The Fool's Trap</button>
+        <button onclick="showPage(3, this)">Practice</button>
+        <button onclick="showPage(4, this)">Discussion</button>
+        <button onclick="showPage(5, this)">Closing</button>
+    </nav>
+
+
+    <!-- ======================== WELCOME ======================== -->
+    <div class="page active">
+
+        <div class="section-label warm">Welcome</div>
+        <h2><span class="timing">8 to 10 min</span>About today</h2>
+        <p class="body-text">
+            Today we're working on radical acceptance — one of the harder skills in DBT,
+            and one of the most useful ones.
+        </p>
+        <p class="body-text">
+            The basic idea: you can't change what's already happened by refusing to accept it.
+            You can only change what you do next. Today is about learning the difference between those two things.
+        </p>
+
+        <div class="callout warm">
+            <div class="callout-label">Confidentiality</div>
+            <p>What's shared here stays here. Names, stories, details — protected. The only exception is safety.</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Check-in</div>
+        <h2><span class="timing">8 to 10 min</span>Bridge question</h2>
+        <p class="body-text">Share your name, then answer this.</p>
+
+        <h3 style="margin-top: 1.25rem;">What's something going on right now that you keep wishing were different — but isn't?</h3>
+
+        <div class="callout" style="margin-top: 1rem;">
+            <p>Could be small — something that happened today. Could be bigger. Just something real that keeps bumping up against the way you want it to be.</p>
+        </div>
+
+        <div class="page-nav">
+            <button class="ghost">← Back</button>
+            <button onclick="showPage(1)">The Skill →</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== THE SKILL ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Radical Acceptance</div>
+        <h2><span class="timing">15 to 20 min</span>What it actually is</h2>
+        <p class="body-text">
+            Radical acceptance means accepting reality completely — with your mind, your body, and your actions.
+            Not halfway. Not grudgingly. All the way.
+        </p>
+
+        <div class="callout cool">
+            <div class="callout-label">The key distinction</div>
+            <p>
+                <strong>Accepting something is not the same as approving of it.</strong>
+                It doesn't mean it's okay, it's fair, or you're fine with it.
+                It means you're done pretending it's something other than what it is.
+            </p>
+        </div>
+
+        <p class="body-text">
+            Pain is part of being alive — hard things happen, people hurt you, things don't work out.
+            Suffering is what you add to pain when you refuse to accept it.
+            You can't control everything that happens to you. You can control whether you keep fighting what's already done.
+        </p>
+
+        <hr class="divider">
+
+        <div class="section-label">Building blocks</div>
+        <h2>What radical acceptance is and isn't</h2>
+
+        <div class="accordion">
+            <div class="acc-item open">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">It's not giving up</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>Accepting reality doesn't mean you stop trying to change it. It means you stop wasting energy on the part that's already happened.</p>
+                    <p>You can accept that you failed the test <em>and</em> study harder next time. You can accept the argument happened <em>and</em> decide to handle the next one differently. Acceptance is actually the starting point for change — not the end of it.</p>
+                    <div class="aside">You can't change a past you refuse to look at clearly.</div>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">It's not saying it's okay</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>This is the one people get tripped up on most. "Accept it" sounds like "be fine with it" — but that's not what it means.</p>
+                    <p>You can accept that someone treated you badly without deciding it was acceptable. You can accept a diagnosis without thinking it's fair. Acceptance is about facts, not opinions about those facts.</p>
+                    <div class="aside">"This happened" and "this should have happened" are two completely different sentences.</div>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">It's not a feeling — it's a choice</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>Radical acceptance doesn't mean you feel okay. It means you choose, over and over, not to fight what's already true. DBT calls this "turning the mind" — you have to keep choosing it because the default is to resist.</p>
+                    <p>You might accept something, then five minutes later catch yourself arguing with it again in your head. That's normal. You just turn the mind back. And again. That's not failure — that's the practice.</p>
+                </div>
+            </div>
+            <div class="acc-item">
+                <div class="acc-header" onclick="toggleAcc(this)">
+                    <div class="acc-title">Pain + non-acceptance = suffering</div>
+                    <div class="acc-icon">+</div>
+                </div>
+                <div class="acc-body">
+                    <p>DBT has a simple equation for this. Pain is unavoidable — hard things happen, people hurt you, things don't work out. That's just life.</p>
+                    <p>Suffering is what happens when you add non-acceptance on top. The anger at the situation for existing. The energy spent on "this shouldn't be happening." The hours you spend replaying it trying to make it untrue. That's the part you actually have some control over.</p>
+                    <div class="aside">Pain × non-acceptance = suffering. Acceptance doesn't remove the pain. It removes the multiplier.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(0)">← Welcome</button>
+            <button onclick="showPage(2)">The Fool's Trap →</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== THE FOOL'S TRAP ======================== -->
+    <div class="page">
+
+        <div class="section-label cool">April Fools Edition</div>
+        <h2><span class="timing">10 to 12 min</span>The fool's trap</h2>
+        <p class="body-text">
+            Non-acceptance is a trap that starts the moment something happens that you don't want to be true.
+            Reality did the thing. You're still arguing with it.
+            The arguing doesn't change reality — it just keeps you stuck in it.
+            Click each step to see how the trap works.
+        </p>
+
+        <div class="chain">
+            <div class="chain-step active" onclick="chainStep(0, this)">
+                <div class="chain-num">01</div>
+                <div class="chain-name">Reality happens</div>
+            </div>
+            <div class="chain-step" onclick="chainStep(1, this)">
+                <div class="chain-num">02</div>
+                <div class="chain-name">"This can't be real"</div>
+            </div>
+            <div class="chain-step" onclick="chainStep(2, this)">
+                <div class="chain-num">03</div>
+                <div class="chain-name">The spiral</div>
+            </div>
+            <div class="chain-step" onclick="chainStep(3, this)">
+                <div class="chain-num">04</div>
+                <div class="chain-name">The exit</div>
+            </div>
+        </div>
+
+        <div class="chain-detail active" id="cd0">
+            <p><strong>Something happens that you didn't want, didn't expect, or don't think is fair.</strong> A friendship ends. You get a grade that wrecks your average. Someone says something that hurts. Plans fall apart. You get left out. Whatever it is — it happened. It's real now.</p>
+            <div class="chain-example">Reality doesn't ask for your permission first. It just shows up.</div>
+        </div>
+        <div class="chain-detail" id="cd1">
+            <p><strong>The mind immediately starts rejecting it.</strong> "This isn't happening." "They wouldn't do that." "It's not fair." "It shouldn't be like this." "Why is this happening to me?" All forms of the same move: refusing to accept that the thing is real.</p>
+            <p>This isn't always a choice — it's often automatic. The brain's first response to pain is frequently to argue that the pain shouldn't exist. Which is understandable. And also doesn't help.</p>
+            <div class="chain-example">"I can't believe they actually did that." (They did, though.)</div>
+        </div>
+        <div class="chain-detail" id="cd2">
+            <p><strong>Non-acceptance doesn't stay still — it escalates.</strong> The more energy you put into rejecting reality, the more emotional it gets. Anger that this is happening. Shame that it happened to you specifically. Anxiety about what it means. Depression when nothing you do changes it.</p>
+            <p>Meanwhile, the thing you're rejecting is still just... there. Reality doesn't budge because you're upset at it. You're suffering more now, and the situation is exactly the same.</p>
+            <div class="chain-example">An hour of "this can't be real" later, it's still real. Except now you've also lost the hour.</div>
+        </div>
+        <div class="chain-detail" id="cd3">
+            <p><strong>Radical acceptance is the exit from the loop.</strong> Not "I'm fine with this" — just "this is what's true right now." That one move — fully acknowledging what is — stops the escalation. The pain might still be there. But you stop adding suffering on top of it.</p>
+            <p>From there, you can actually ask: <em>what do I do now?</em> That's a question you can work with. "This shouldn't be happening" is not.</p>
+            <div class="chain-example">"This happened. I don't like it. What can I actually do from here?"</div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(1)">← The Skill</button>
+            <button onclick="showPage(3)">Practice →</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== PRACTICE ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Practice</div>
+        <h2><span class="timing">15 to 20 min</span>Turning the mind</h2>
+        <p class="body-text">
+            Radical acceptance isn't a one-time thing. It's a practice you do over and over,
+            especially for anything big or painful. DBT calls the repeated choosing "turning the mind."
+        </p>
+
+        <div class="steps" style="margin-top: 1.5rem;">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-q">Name what you're not accepting.</div>
+                    <div class="step-hint">Say it out loud or in your head: "I am refusing to accept that ___." Being honest about the resistance is the first step past it.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-q">Remind yourself: this is real.</div>
+                    <div class="step-hint">Not "it's okay." Not "I'm fine." Just: "This is what's true right now." Say it in a way that actually lands, not just a sentence you recite.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-q">Notice what it costs you to keep rejecting it.</div>
+                    <div class="step-hint">How much energy, time, and emotion is going into the resistance? Not to guilt yourself — just to see clearly what non-acceptance is actually costing.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <div class="step-q">Half-smile and willing hands.</div>
+                    <div class="step-hint">Your body and mind are connected. Slightly relax your face into a gentle half-smile. Open your hands instead of clenching them. This signals your nervous system that you're not in a threat response anymore.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <div class="step-q">Turn the mind. Again if needed.</div>
+                    <div class="step-hint">If the resistance comes back — and it will — just notice it and choose acceptance again. No score-keeping. No shame. You can turn the mind a hundred times. That's not failure, that's practice.</div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-label">Radical acceptance vs. non-acceptance</div>
+        <h2>What it looks like in real life</h2>
+
+        <div class="practice-row">
+            <div class="practice-col left">
+                <div class="practice-col-label">Non-acceptance</div>
+                <p>"I can't believe they did that to me."</p>
+            </div>
+            <div class="practice-col right">
+                <div class="practice-col-label">Radical acceptance</div>
+                <p>"That happened. I don't like it. What now?"</p>
+            </div>
+        </div>
+        <div class="practice-row">
+            <div class="practice-col left">
+                <div class="practice-col-label">Non-acceptance</div>
+                <p>"This isn't fair, it shouldn't be like this."</p>
+            </div>
+            <div class="practice-col right">
+                <div class="practice-col-label">Radical acceptance</div>
+                <p>"It's not fair, and it's still what's true right now."</p>
+            </div>
+        </div>
+        <div class="practice-row">
+            <div class="practice-col left">
+                <div class="practice-col-label">Non-acceptance</div>
+                <p>"Why does this always happen to me?"</p>
+            </div>
+            <div class="practice-col right">
+                <div class="practice-col-label">Radical acceptance</div>
+                <p>"This is happening. I can feel that without fighting it."</p>
+            </div>
+        </div>
+        <div class="practice-row">
+            <div class="practice-col left">
+                <div class="practice-col-label">Non-acceptance</div>
+                <p>"I can't deal with this."</p>
+            </div>
+            <div class="practice-col right">
+                <div class="practice-col-label">Radical acceptance</div>
+                <p>"This is really hard. I'm dealing with it right now."</p>
+            </div>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(2)">← The Fool's Trap</button>
+            <button onclick="showPage(4)">Discussion →</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== DISCUSSION ======================== -->
+    <div class="page">
+
+        <div class="section-label warm">Discussion</div>
+        <h2><span class="timing">20 to 25 min</span>Open it up</h2>
+        <p class="body-text">
+            Starting points — take them wherever feels real. No wrong answers.
+        </p>
+
+        <div class="questions">
+            <div class="question">
+                <div class="question-label">Opening</div>
+                <div class="question-text">Think back to your check-in answer — the thing you keep wishing were different. What does non-acceptance look like for you with that thing? What does the resistance actually feel like?</div>
+            </div>
+            <div class="question">
+                <div class="question-label">The distinction</div>
+                <div class="question-text">What's hardest about the idea that accepting something doesn't mean you're okay with it? Does it feel like letting someone off the hook? Like giving up?</div>
+                <div class="question-note">This one comes up a lot. Give it space.</div>
+            </div>
+            <div class="question">
+                <div class="question-label">The fool's trap</div>
+                <div class="question-text">Can you think of a time you stayed in the trap — kept arguing with something after it was already done? What did that cost you?</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Turning the mind</div>
+                <div class="question-text">What makes it hard to keep choosing acceptance after you've already done it once? What pulls you back into resistance?</div>
+            </div>
+            <div class="question">
+                <div class="question-label">Closing round</div>
+                <div class="question-text">What's one thing — big or small — you could practice accepting this week? Not liking it. Just not fighting the fact that it's real.</div>
+            </div>
+        </div>
+
+        <div class="callout">
+            <p>Let the conversation breathe. The most important questions here are the ones people take a second to sit with before answering.</p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(3)">← Practice</button>
+            <button onclick="showPage(5)">Closing →</button>
+        </div>
+    </div>
+
+
+    <!-- ======================== CLOSING ======================== -->
+    <div class="page">
+
+        <div class="section-label">Closing</div>
+        <h2><span class="timing">5 to 7 min</span>One last round</h2>
+        <p class="body-text">Answer each of these before you go.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <div class="step-q">What's one thing that landed for you today?</div>
+                    <div class="step-hint">A concept, something someone said, something you recognized in yourself.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <div class="step-q">What's one thing you're going to practice accepting this week — even just a little?</div>
+                    <div class="step-hint">Keep it real and specific. Not a vague intention.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <div class="step-q">What does non-acceptance look like for you — specifically?</div>
+                    <div class="step-hint">Ruminating, venting on repeat, shutting down, catastrophizing. Name it so you can catch it next time.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout warm" style="margin-top: 2rem;">
+            <div class="callout-label">Facilitator note</div>
+            <p>
+                Radical acceptance is one of the hardest skills in DBT because it asks us to do something that feels wrong — stop fighting — when we're in pain.
+                The goal today wasn't to master it. It was to see it clearly enough to try.
+                That's enough.
+            </p>
+        </div>
+
+        <div class="page-nav">
+            <button onclick="showPage(4)">← Discussion</button>
+            <button onclick="showPage(0)">Start over</button>
+        </div>
+    </div>
+
+
+    <div class="footer">
+        <strong>Crisis support</strong><br>
+        988 Suicide & Crisis Lifeline: call or text 988<br>
+        Crisis Text Line: text HOME to 741741
+    </div>
+
+</div>
+
+<script>
+    function showPage(i, btn) {
+        document.querySelectorAll('.page').forEach((p, j) => p.classList.toggle('active', j === i));
+        document.querySelectorAll('.nav button').forEach((b, j) => b.classList.toggle('active', j === i));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function chainStep(i, el) {
+        document.querySelectorAll('.chain-step').forEach(s => s.classList.remove('active'));
+        el.classList.add('active');
+        for (let j = 0; j < 4; j++) document.getElementById('cd' + j).classList.toggle('active', j === i);
+    }
+
+    function toggleAcc(header) {
+        header.closest('.acc-item').classList.toggle('open');
+    }
+</script>
+</body>
+</html>
